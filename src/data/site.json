@@ -1,12 +1,10 @@
 {
   "profile": {
-    "siteTitle": "Nagare",
-    "greeting": "Hello, This is",
-    "name": "Nagare",
-    "heroTagline": "A portfolio website template,<br />featuring <em>simplicity</em>, <em>beauty</em> and <em>clarity</em>.",
-    "projectsIntro": "Here are some of the projects I've worked on. You can find more details and other experiments on my GitHub profiles.",
-    "footerDescription": "A portfolio website template featuring simplicity, beauty and clarity.",
-    "copyrightName": "Angine"
+    "siteTitle": "Robin Berl",
+    "name": "Robin Berl",
+    "heroTagline": "<p>she/her/hers</p><p><strong>playwright, director, educator, dramaturg, collaborator</strong></p>",
+    "projectsIntro": "Robin Berl seeks to create work at the intersection of care and art: infusing care into the artistic process, making art that cares for the people who engage with it, and recognizing art as a form of care itself.\n\nHer work is filtered through the lens of her lived experience as a parent and mixed race woman of the CHamoru diaspora.\n\nCurrently based in Maryland, Robin works locally throughout the Baltimore and DC regions.",
+    "copyrightName": "Robin Berl"
   },
   "about": {
     "title": "About me",
