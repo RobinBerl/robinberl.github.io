@@ -1,25 +1,9 @@
 ---
-// src/components/resume/Profile.astro
+import resume from "../../data/resume.json";
 ---
-
 <section class="resume-section scroll-reveal-animate">
   <h2>Profile</h2>
-  <p>
-    Welcome to <strong>Nagare</strong>, a modern portfolio template designed for
-    developers and creators. Built with <strong>Astro</strong> and <strong
-      >TypeScript</strong
-    >, it offers a perfect blend of performance and aesthetics.
-  </p>
-  <p>
-    This template features <strong>smooth animations</strong>,
-    <strong>responsive design</strong>, and <strong>clean typography</strong>.
-    It's perfect for showcasing your projects, experiences, and skills in a
-    professional manner.
-  </p>
-  <p>
-    Whether you're a developer, designer, or creative professional, Nagare
-    provides the perfect foundation for your online presence.
-  </p>
+  <div set:html={resume.profile} />
 </section>
 
 <style>

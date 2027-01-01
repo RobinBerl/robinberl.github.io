@@ -1,49 +1,30 @@
 ---
 import Button from "../../common/Button.astro";
 import { Icon } from "astro-icon/components";
+import site from "../../../data/site.json";
 
 const contactUrl = "/contact";
 ---
 
-<h2 slot="title" class="about-title scroll-target-title">Keep in touch</h2>
+<h2 slot="title" class="about-title scroll-target-title">{site.homeConnect.title}</h2>
 
 <div class="about-content scroll-target-content">
-  <p>
-    This is the contact section where you can share your professional interests
-    and how others can reach you. Customize this text to describe what you're
-    looking for, whether it's job opportunities, collaborations, or networking.
-  </p>
-  <p>
-    Below are some example contact links. Replace them with your own social
-    media profiles, email, and other relevant contact information.
-  </p>
+  <div set:html={site.homeConnect.content} />
 
   <div class="connect-icon-links">
-    <a
-      href="mailto:example@email.com"
-      title="Send me an email"
-      aria-label="Email"
-    >
-      <Icon name="ri:mail-line" size={24} aria-hidden="true" />
-    </a>
-    <a
-      href="https://github.com/example"
-      target="_blank"
-      rel="noopener noreferrer"
-      title="View my GitHub profile"
-      aria-label="GitHub"
-    >
-      <Icon name="ri:github-line" size={22} aria-hidden="true" />
-    </a>
-    <a
-      href="https://linkedin.com/in/example"
-      target="_blank"
-      rel="noopener noreferrer"
-      title="View my LinkedIn profile"
-      aria-label="LinkedIn"
-    >
-      <Icon name="ri:linkedin-box-line" size={22} aria-hidden="true" />
-    </a>
+    {
+      site.contact.links.map((item) => (
+        <a
+          href={item.url}
+          target={item.url.startsWith("mailto:") ? undefined : "_blank"}
+          rel={item.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+          title={item.label}
+          aria-label={item.label}
+        >
+          <Icon name={item.icon} size={24} aria-hidden="true" />
+        </a>
+      ))
+    }
   </div>
 
   <div class="button-group">

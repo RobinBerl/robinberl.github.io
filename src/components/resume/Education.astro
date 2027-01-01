@@ -1,25 +1,27 @@
 ---
-// No props needed for now
+import resume from "../../data/resume.json";
 ---
-
 <section class="resume-section scroll-reveal-animate">
   <h2>Education</h2>
-  <div class="education-entry">
-    <div class="header">
-      <span class="institution"
-        ><strong>Example University</strong><br /> B.S. in Computer Science, <br
-        />
-        <em>Third-year Undergraduate</em></span
-      >
-      <span class="date">September 2022 – Present</span>
-    </div>
-    <p>
-      GPA: <strong>3.8</strong> &emsp; <wbr /> Average Score: <strong
-        >92.5</strong
-      > &emsp; <wbr />
-      Major Rank: <strong>Top 10%</strong>
-    </p>
-  </div>
+  {
+    resume.education.map((edu) => (
+      <div class="education-entry">
+        <div class="header">
+          <span class="institution">
+            <strong>{edu.institution}</strong>
+            {edu.degreeHtml && (
+              <>
+                <br />
+                <span set:html={edu.degreeHtml} />
+              </>
+            )}
+          </span>
+          {edu.dateRange && <span class="date">{edu.dateRange}</span>}
+        </div>
+        {edu.detailsHtml && <div set:html={edu.detailsHtml} />}
+      </div>
+    ))
+  }
 </section>
 
 <style>

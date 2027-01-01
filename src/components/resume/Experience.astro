@@ -1,63 +1,21 @@
 ---
-// No props needed
+import resume from "../../data/resume.json";
 ---
-
 <section class="resume-section scroll-reveal-animate">
   <h2>Experience</h2>
-  <div class="experience-entry">
-    <div class="header">
-      <span class="institution"
-        ><strong>Tech Research Lab</strong> - Research Intern</span
-      >
-      <span class="date">July 2024 – September 2024</span>
-    </div>
-    <ul class="details">
-      <li>
-        Supervisor: <strong>Prof. John Smith</strong>.
-      </li>
-      <li>
-        Focus: Machine Learning, Natural Language Processing, and AI
-        Applications.
-      </li>
-    </ul>
-  </div>
-
-  <div class="experience-entry">
-    <div class="header">
-      <span class="institution"
-        ><strong>University Developers Team</strong> - Team Lead</span
-      >
-      <span class="date">May 2023 – Present</span>
-    </div>
-    <ul class="details">
-      <li>Led a team of 15 members in developing software solutions.</li>
-      <li>Implemented CI/CD pipelines and automated testing frameworks.</li>
-      <li>
-        Team won <strong>First Place</strong> in Regional Software Competition (2023).
-      </li>
-    </ul>
-  </div>
-
-  <div class="experience-entry">
-    <div class="header">
-      <span class="institution"
-        ><strong>Innovation Project</strong> - Project Member</span
-      >
-      <span class="date">September 2023 – June 2024</span>
-    </div>
-    <ul class="details">
-      <li>
-        <strong>University-funded project</strong>, completed with <strong
-          >Excellence</strong
-        > (2024).
-      </li>
-      <li>Project: Smart City IoT Solutions for Urban Traffic Management.</li>
-      <li>
-        Developed real-time data processing algorithms for traffic flow
-        optimization.
-      </li>
-    </ul>
-  </div>
+  {
+    resume.experience.map((exp) => (
+      <div class="experience-entry">
+        <div class="header">
+          <span class="institution">
+            <strong>{exp.organization}</strong> - {exp.role}
+          </span>
+          {exp.dateRange && <span class="date">{exp.dateRange}</span>}
+        </div>
+        {exp.detailsHtml && <div class="details-wrapper" set:html={exp.detailsHtml} />}
+      </div>
+    ))
+  }
 </section>
 
 <style>

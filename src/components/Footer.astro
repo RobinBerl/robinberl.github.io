@@ -1,16 +1,17 @@
 ---
 // Component: src/components/Footer.astro
+import site from "../data/site.json";
 const currentYear = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="footer-content">
     <div class="footer-column footer-column-1">
-      <h4>Nagare</h4>
+      <h4>{site.profile.siteTitle}</h4>
       <p class="footer-description">
-        A portfolio website template featuring simplicity, beauty and clarity.
+        {site.profile.footerDescription}
       </p>
-      <p class="copyright">&copy; {currentYear} Angine. All rights reserved.</p>
+      <p class="copyright">&copy; {currentYear} {site.profile.copyrightName}. All rights reserved.</p>
     </div>
     <div class="footer-column footer-column-2">
       <h4>Links</h4>
@@ -25,22 +26,20 @@ const currentYear = new Date().getFullYear();
     <div class="footer-column footer-column-3">
       <h4>Connect</h4>
       <ul>
-        <li>
-          <a
-            class="link"
-            href="https://github.com/angine04"
-            target="_blank"
-            rel="noopener noreferrer">GitHub</a
-          >
-        </li>
-        <li>
-          <a
-            class="link"
-            href="mailto:me@angine.tech"
-            target="_blank"
-            rel="noopener noreferrer">Email</a
-          >
-        </li>
+        {
+          site.footerLinks.map((link) => (
+            <li>
+              <a
+                class="link"
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </div>
   </div>

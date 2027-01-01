@@ -1,67 +1,18 @@
 ---
-// No props needed
+import resume from "../../data/resume.json";
 ---
-
 <section class="resume-section scroll-reveal-animate">
   <h2>Honors & Awards</h2>
-
-  <div class="award-entry">
-    <div class="header">
-      <span class="institution"
-        ><strong>Excellence in Innovation Award</strong></span
-      >
-      <span class="date">November 2024</span>
-    </div>
-  </div>
-
-  <div class="award-entry">
-    <div class="header">
-      <span class="institution"><strong>Outstanding Student</strong></span>
-      <span class="date">November 2024</span>
-    </div>
-  </div>
-
-  <div class="award-entry">
-    <div class="header">
-      <span class="institution">Hackathon: <strong>First Place</strong></span>
-      <span class="date">November 2024</span>
-    </div>
-  </div>
-
-  <div class="award-entry">
-    <div class="header">
-      <span class="institution"
-        >Tech Innovation Challenge: <strong>First Place</strong></span
-      >
-      <span class="date">May 2024</span>
-    </div>
-  </div>
-
-  <div class="award-entry">
-    <div class="header">
-      <span class="institution"
-        >Coding Competition: <strong>Second Place</strong></span
-      >
-      <span class="date">October 2023</span>
-    </div>
-  </div>
-
-  <div class="award-entry">
-    <div class="header">
-      <span class="institution"
-        >Research Symposium: <strong>Best Paper Award</strong></span
-      >
-      <span class="date">October 2024</span>
-    </div>
-  </div>
-
-  <div class="award-entry">
-    <div class="header">
-      <span class="institution"
-        >Other academic and professional achievements.</span
-      >
-    </div>
-  </div>
+  {
+    resume.awards.map((award) => (
+      <div class="award-entry">
+        <div class="header">
+          <span class="institution" set:html={award.titleHtml} />
+          {award.date && <span class="date">{award.date}</span>}
+        </div>
+      </div>
+    ))
+  }
 </section>
 
 <style>

@@ -1,25 +1,15 @@
 ---
 // Content for the "Meet me!" section
 import Button from "../../common/Button.astro";
+import site from "../../../data/site.json";
 
 const resumeUrl = "/resume";
-// const contactUrl = "/contact";
 ---
 
-<h2 slot="title" class="about-title scroll-target-title">About me</h2>
+<h2 slot="title" class="about-title scroll-target-title">{site.about.title}</h2>
 
 <div class="about-content scroll-target-content">
-  <p>
-    Welcome to Nagare, a modern portfolio template designed for developers and
-    creators. This template features a clean, minimalist design with smooth
-    animations and responsive layouts.
-  </p>
-
-  <p>
-    Built with <strong>Astro</strong> and <strong>TypeScript</strong>, Nagare
-    offers a perfect blend of tech and aesthetics. It's fully customizable and
-    ready to showcase your projects and experiences.
-  </p>
+  <div set:html={site.about.content} />
 
   <div class="button-group">
     <Button

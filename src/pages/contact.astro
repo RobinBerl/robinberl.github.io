@@ -16,7 +16,11 @@ import site from "../data/site.json";
         site.contact.links.map((item) => (
           <li>
             <Icon name={item.icon} class="contact-icon" />
-            <a href={item.url} target="_blank" rel="noopener noreferrer">
+            <a
+              href={item.url}
+              target={item.url.startsWith("mailto:") ? undefined : "_blank"}
+              rel={item.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+            >
               {item.label}
             </a>
           </li>

@@ -1,15 +1,13 @@
 ---
 // Component: src/components/home/Hero.astro
+import site from "../../data/site.json";
 ---
 
 <section class="hero-section">
   <div class="hero-text">
-    <div class="greeting">Hello, This is</div>
-    <div class="hero-name">Nagare</div>
-    <div class="hero-description">
-      A portfolio website template, <br />
-      featuring <em>simplicity</em>, <em>beauty</em> and <em>clarity</em>.
-    </div>
+    <div class="greeting">{site.profile.greeting}</div>
+    <div class="hero-name">{site.profile.name}</div>
+    <div class="hero-description" set:html={site.profile.heroTagline} />
   </div>
 </section>
 
