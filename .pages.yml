@@ -19,7 +19,7 @@ content:
         type: object
         fields:
           - name: siteTitle
-            label: Site / Brand Title (Browser Tab & Footer)
+            label: Site / Brand Title
             type: string
             required: true
           - name: greeting
@@ -35,7 +35,7 @@ content:
             options:
               format: html
           - name: projectsIntro
-            label: Projects Page Intro Paragraph
+            label: Projects Page Intro
             type: text
           - name: footerDescription
             label: Footer Tagline
@@ -44,7 +44,7 @@ content:
             label: Copyright Holder Name
             type: string
       - name: about
-        label: Homepage "About Me"
+        label: Homepage About Me
         type: object
         fields:
           - name: title
@@ -56,7 +56,7 @@ content:
             options:
               format: html
       - name: homeConnect
-        label: Homepage "Keep in Touch"
+        label: Homepage Keep in Touch
         type: object
         fields:
           - name: title
@@ -84,7 +84,7 @@ content:
             label: Contact List Subheading
             type: text
           - name: links
-            label: Social & Contact Links (Homepage + Contact Page)
+            label: Social & Contact Links
             type: object
             list: true
             fields:
@@ -93,11 +93,11 @@ content:
                 type: string
                 required: true
               - name: url
-                label: Link URL (use mailto: for email)
+                label: Link URL
                 type: string
                 required: true
               - name: icon
-                label: Remix Icon (e.g., ri:mail-line, ri:github-line, ri:linkedin-box-line)
+                label: Remix Icon Name
                 type: string
                 default: ri:links-line
       - name: footerLinks
@@ -124,7 +124,8 @@ content:
         type: file
         options:
           media: files
-          extensions: [pdf]
+          extensions:
+            - pdf
       - name: profile
         label: Profile Summary
         type: rich-text
@@ -210,7 +211,7 @@ content:
         list: true
         fields:
           - name: category
-            label: Category Name (e.g., Languages)
+            label: Category Name
             type: string
             required: true
           - name: items
@@ -227,10 +228,10 @@ content:
             type: string
             required: true
           - name: url
-            label: Link URL (leave blank for plain text)
+            label: Link URL
             type: string
           - name: icon
-            label: Remix Icon (e.g., ri:phone-line, ri:mail-line)
+            label: Remix Icon Name
             type: string
             default: ri:links-line
 
