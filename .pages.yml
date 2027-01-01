@@ -4,9 +4,9 @@ media:
     input: public/images
     output: /images
   - name: files
-    label: Documents & PDFs
-    input: public
-    output: ""
+    label: Documents
+    input: public/files
+    output: /files
 
 content:
   - name: general
@@ -329,11 +329,9 @@ content:
             label: Sort Date (YYYY-MM)
             type: string
             required: true
-            description: End date in YYYY-MM format used for sorting (e.g., 2024-09)
           - name: dateRange
             label: Display Date Range
             type: string
-            description: Optional formatted range (e.g., July 2024 – September 2024)
           - name: isHighlight
             label: Highlight on Homepage
             type: boolean
