@@ -1,0 +1,348 @@
+media:
+  - name: images
+    label: Images
+    input: public/images
+    output: /images
+  - name: files
+    label: Documents & PDFs
+    input: public
+    output: ""
+
+content:
+  - name: general
+    label: General, Homepage & Contact
+    type: file
+    path: src/data/site.json
+    fields:
+      - name: profile
+        label: Identity & Hero
+        type: object
+        fields:
+          - name: siteTitle
+            label: Site / Brand Title (Browser Tab & Footer)
+            type: string
+            required: true
+          - name: greeting
+            label: Hero Greeting
+            type: string
+          - name: name
+            label: Your Name
+            type: string
+            required: true
+          - name: heroTagline
+            label: Hero Tagline
+            type: rich-text
+            options:
+              format: html
+          - name: projectsIntro
+            label: Projects Page Intro Paragraph
+            type: text
+          - name: footerDescription
+            label: Footer Tagline
+            type: text
+          - name: copyrightName
+            label: Copyright Holder Name
+            type: string
+      - name: about
+        label: Homepage "About Me"
+        type: object
+        fields:
+          - name: title
+            label: Section Heading
+            type: string
+          - name: content
+            label: Bio Paragraphs
+            type: rich-text
+            options:
+              format: html
+      - name: homeConnect
+        label: Homepage "Keep in Touch"
+        type: object
+        fields:
+          - name: title
+            label: Section Heading
+            type: string
+          - name: content
+            label: Intro Paragraphs
+            type: rich-text
+            options:
+              format: html
+      - name: contact
+        label: Contact Page & Social Links
+        type: object
+        fields:
+          - name: introPrimary
+            label: Contact Intro Paragraph 1
+            type: text
+          - name: introSecondary
+            label: Contact Intro Paragraph 2
+            type: text
+          - name: sectionTitle
+            label: Contact List Heading
+            type: string
+          - name: sectionDescription
+            label: Contact List Subheading
+            type: text
+          - name: links
+            label: Social & Contact Links (Homepage + Contact Page)
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Display Text
+                type: string
+                required: true
+              - name: url
+                label: Link URL (use mailto: for email)
+                type: string
+                required: true
+              - name: icon
+                label: Remix Icon (e.g., ri:mail-line, ri:github-line, ri:linkedin-box-line)
+                type: string
+                default: ri:links-line
+      - name: footerLinks
+        label: Footer Connect Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: url
+            label: URL
+            type: string
+            required: true
+
+  - name: resume
+    label: Résumé Page
+    type: file
+    path: src/data/resume.json
+    fields:
+      - name: pdfUrl
+        label: Downloadable Résumé PDF
+        type: file
+        options:
+          media: files
+          extensions: [pdf]
+      - name: profile
+        label: Profile Summary
+        type: rich-text
+        options:
+          format: html
+      - name: education
+        label: Education
+        type: object
+        list: true
+        fields:
+          - name: institution
+            label: Institution Name
+            type: string
+            required: true
+          - name: degreeHtml
+            label: Degree & Status
+            type: rich-text
+            options:
+              format: html
+          - name: dateRange
+            label: Date Range
+            type: string
+          - name: detailsHtml
+            label: GPA / Honors / Details
+            type: rich-text
+            options:
+              format: html
+      - name: experience
+        label: Experience
+        type: object
+        list: true
+        fields:
+          - name: organization
+            label: Company / Lab / Organization
+            type: string
+            required: true
+          - name: role
+            label: Role / Title
+            type: string
+            required: true
+          - name: dateRange
+            label: Date Range
+            type: string
+          - name: detailsHtml
+            label: Bullet Points & Details
+            type: rich-text
+            options:
+              format: html
+      - name: projects
+        label: Résumé Selected Projects
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Project Title
+            type: string
+            required: true
+          - name: dateRange
+            label: Date Range
+            type: string
+          - name: detailsHtml
+            label: Bullet Points & Links
+            type: rich-text
+            options:
+              format: html
+      - name: awards
+        label: Honors & Awards
+        type: object
+        list: true
+        fields:
+          - name: titleHtml
+            label: Award Title
+            type: rich-text
+            required: true
+            options:
+              format: html
+          - name: date
+            label: Date
+            type: string
+      - name: skills
+        label: Skill Categories
+        type: object
+        list: true
+        fields:
+          - name: category
+            label: Category Name (e.g., Languages)
+            type: string
+            required: true
+          - name: items
+            label: Skills
+            type: string
+            list: true
+      - name: contactInfo
+        label: Résumé Sidebar Contact Items
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Display Text
+            type: string
+            required: true
+          - name: url
+            label: Link URL (leave blank for plain text)
+            type: string
+          - name: icon
+            label: Remix Icon (e.g., ri:phone-line, ri:mail-line)
+            type: string
+            default: ri:links-line
+
+  - name: projects
+    label: Projects Page
+    type: file
+    path: src/data/projects.json
+    fields:
+      - name: projects
+        label: Project List
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Project Title
+            type: string
+            required: true
+          - name: timeframe
+            label: Timeframe
+            type: string
+          - name: isFeatured
+            label: Feature on Homepage
+            type: boolean
+            default: false
+          - name: projectUrl
+            label: Live Project URL
+            type: string
+          - name: githubUrl
+            label: GitHub URL
+            type: string
+          - name: githubRepos
+            label: Additional GitHub Repos
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Repo Label
+                type: string
+              - name: url
+                label: Repo URL
+                type: string
+                required: true
+          - name: techStack
+            label: Tech Stack
+            type: string
+            list: true
+          - name: imageSrc
+            label: Main Image
+            type: image
+            options:
+              media: images
+          - name: imageAlt
+            label: Image Alt Text
+            type: string
+          - name: thumbnailSrc
+            label: Square Thumbnail
+            type: image
+            options:
+              media: images
+          - name: homepageSummary
+            label: Homepage Summary
+            type: rich-text
+            options:
+              format: html
+          - name: description
+            label: Full Description
+            type: rich-text
+            required: true
+            options:
+              format: html
+
+  - name: timeline
+    label: Timeline Page
+    type: file
+    path: src/data/timeline.json
+    fields:
+      - name: events
+        label: Timeline Events
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: category
+            label: Category
+            type: select
+            required: true
+            options:
+              values:
+                - Experiences
+                - Honors
+                - Publications
+          - name: date
+            label: Sort Date (YYYY-MM)
+            type: string
+            required: true
+            description: End date in YYYY-MM format used for sorting (e.g., 2024-09)
+          - name: dateRange
+            label: Display Date Range
+            type: string
+            description: Optional formatted range (e.g., July 2024 – September 2024)
+          - name: isHighlight
+            label: Highlight on Homepage
+            type: boolean
+            default: false
+          - name: highlightSummary
+            label: Homepage Highlight Summary
+            type: text
+          - name: description
+            label: Description
+            type: rich-text
+            options:
+              format: html

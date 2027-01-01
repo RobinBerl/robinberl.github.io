@@ -1,28 +1,27 @@
 ---
 import SubPageLayout from "../layouts/SubPageLayout.astro";
 import { Icon } from "astro-icon/components";
+import site from "../data/site.json";
 ---
 
 <SubPageLayout title="Contact">
   <div class="contact-content">
-    <p class="intro-text">Feel free to reach out!</p>
-    <p class="intro-text">Here's some description about how to contact me.</p>
+    <p class="intro-text">{site.contact.introPrimary}</p>
+    <p class="intro-text">{site.contact.introSecondary}</p>
 
-    <h3 class="contact-section-title">Contact Information</h3>
-    <p class="section-description">This is a list of my contact information.</p>
+    <h3 class="contact-section-title">{site.contact.sectionTitle}</h3>
+    <p class="section-description">{site.contact.sectionDescription}</p>
     <ul class="contact-list">
-      <li>
-        <Icon name="ri:mail-line" class="contact-icon" />
-        <a href="javascript:alert('link to your email')">example@example.com</a>
-      </li>
-      <li>
-        <Icon name="ri:github-line" class="contact-icon" />
-        <a href="javascript:alert('link to your github')">github.com/example</a>
-      </li>
-      <li>
-        <Icon name="ri:planet-line" class="contact-icon" />
-        <a href="javascript:alert('link to your website')">example.com</a>
-      </li>
+      {
+        site.contact.links.map((item) => (
+          <li>
+            <Icon name={item.icon} class="contact-icon" />
+            <a href={item.url} target="_blank" rel="noopener noreferrer">
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
     </ul>
   </div>
 </SubPageLayout>

@@ -2,6 +2,7 @@
 import SubPageLayout from "../layouts/SubPageLayout.astro";
 import ProjectCard from "../components/projects/ProjectCard.astro";
 import { allProjectsData } from "../data/projectsData";
+import site from "../data/site.json";
 
 const projects = allProjectsData;
 
@@ -19,8 +20,7 @@ function slugify(text: string): string {
 
 <SubPageLayout title="Projects">
   <p class="page-intro">
-    Here are some of the projects I've worked on. You can find more details and
-    other experiments on my GitHub profiles.
+    {site.profile.projectsIntro}
   </p>
   <div class="projects-grid">
     {

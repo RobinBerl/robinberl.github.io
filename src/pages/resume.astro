@@ -8,11 +8,12 @@ import ContactInfo from "../components/resume/ContactInfo.astro";
 import Profile from "../components/resume/Profile.astro";
 import Projects from "../components/resume/Projects.astro";
 import Button from "../components/common/Button.astro";
+import site from "../data/site.json";
 ---
 
 <SubPageLayout title="Résumé">
   <Button
-    href="javascript:alert('link to your resume')"
+    href={site.profile.resumePdf}
     text="Download Résumé PDF"
     download="resume.pdf"
     icon="↓"

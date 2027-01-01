@@ -1,0 +1,52 @@
+{
+  "profile": {
+    "siteTitle": "Nagare",
+    "greeting": "Hello, This is",
+    "name": "Nagare",
+    "heroTagline": "A portfolio website template,<br />featuring <em>simplicity</em>, <em>beauty</em> and <em>clarity</em>.",
+    "projectsIntro": "Here are some of the projects I've worked on. You can find more details and other experiments on my GitHub profiles.",
+    "footerDescription": "A portfolio website template featuring simplicity, beauty and clarity.",
+    "copyrightName": "Angine"
+  },
+  "about": {
+    "title": "About me",
+    "content": "<p>Welcome to Nagare, a modern portfolio template designed for developers and creators. This template features a clean, minimalist design with smooth animations and responsive layouts.</p><p>Built with <strong>Astro</strong> and <strong>TypeScript</strong>, Nagare offers a perfect blend of tech and aesthetics. It's fully customizable and ready to showcase your projects and experiences.</p>"
+  },
+  "homeConnect": {
+    "title": "Keep in touch",
+    "content": "<p>This is the contact section where you can share your professional interests and how others can reach you. Customize this text to describe what you're looking for, whether it's job opportunities, collaborations, or networking.</p><p>Below are some example contact links. Replace them with your own social media profiles, email, and other relevant contact information.</p>"
+  },
+  "contact": {
+    "introPrimary": "Feel free to reach out!",
+    "introSecondary": "Here's some description about how to contact me.",
+    "sectionTitle": "Contact Information",
+    "sectionDescription": "This is a list of my contact information.",
+    "links": [
+      {
+        "label": "example@example.com",
+        "url": "mailto:example@example.com",
+        "icon": "ri:mail-line"
+      },
+      {
+        "label": "https://github.com",
+        "url": "https://github.com",
+        "icon": "ri:github-line"
+      },
+      {
+        "label": "example.com",
+        "url": "https://example.com",
+        "icon": "ri:planet-line"
+      }
+    ]
+  },
+  "footerLinks": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/angine04/nagare"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:example@example.com"
+    }
+  ]
+}

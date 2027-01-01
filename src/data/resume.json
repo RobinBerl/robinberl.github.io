@@ -1,0 +1,60 @@
+{
+  "pdfUrl": "/resume.pdf",
+  "profile": "<p>Welcome to <strong>Nagare</strong>, a modern portfolio template designed for developers and creators. Built with <strong>Astro</strong> and <strong>TypeScript</strong>, it offers a perfect blend of performance and aesthetics.</p><p>This template features <strong>smooth animations</strong>, <strong>responsive design</strong>, and <strong>clean typography</strong>. It's perfect for showcasing your projects, experiences, and skills in a professional manner.</p>",
+  "education": [
+    {
+      "institution": "Example University",
+      "degreeHtml": "B.S. in Computer Science, <br /><em>Third-year Undergraduate</em>",
+      "dateRange": "September 2022 – Present",
+      "detailsHtml": "<p>GPA: <strong>3.8</strong> &emsp; Major Rank: <strong>Top 10%</strong></p>"
+    }
+  ],
+  "experience": [
+    {
+      "organization": "Tech Research Lab",
+      "role": "Research Intern",
+      "dateRange": "July 2024 – September 2024",
+      "detailsHtml": "<ul><li>Supervisor: <strong>Prof. John Smith</strong>.</li><li>Focus: Machine Learning, Natural Language Processing, and AI Applications.</li></ul>"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Portfolio Website Template",
+      "dateRange": "April 2025",
+      "detailsHtml": "<ul><li>A modern, responsive portfolio template for developers and creators.</li><li>GitHub Repository: <a href=\"https://github.com/angine04/nagare\" target=\"_blank\">https://github.com/angine04/nagare</a>.</li></ul>"
+    }
+  ],
+  "awards": [
+    {
+      "titleHtml": "<strong>Excellence in Innovation Award</strong>",
+      "date": "November 2024"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": ["Python", "JavaScript", "TypeScript", "Java", "SQL"]
+    },
+    {
+      "category": "Tools & DevOps",
+      "items": ["Git", "Docker", "Linux", "CI/CD", "AWS"]
+    }
+  ],
+  "contactInfo": [
+    {
+      "label": "+1 (234) 567-890",
+      "url": "tel:+1234567890",
+      "icon": "ri:phone-line"
+    },
+    {
+      "label": "example@email.com",
+      "url": "mailto:example@email.com",
+      "icon": "ri:mail-line"
+    },
+    {
+      "label": "https://github.com",
+      "url": "https://github.com",
+      "icon": "ri:github-line"
+    }
+  ]
+}

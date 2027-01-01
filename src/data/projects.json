@@ -1,0 +1,16 @@
+{
+  "projects": [
+    {
+      "title": "Nagare",
+      "timeframe": "April 2025",
+      "githubUrl": "https://github.com/angine04/nagare",
+      "projectUrl": "https://angine.tech",
+      "techStack": ["Astro", "TypeScript"],
+      "imageSrc": "/images/projects/nagare.png",
+      "imageAlt": "Screenshot of the portfolio website homepage",
+      "description": "<p>Nagare, the <strong>portfolio website template</strong> you're currently viewing, built with <em>Astro</em>.</p><p>Features dynamic background effects, responsive design, smooth transitions, and content showcasing timeline, projects, and resume.</p>",
+      "isFeatured": true,
+      "homepageSummary": "Nagare, the <strong>portfolio website template</strong> you're currently viewing, built with <em>Astro</em>."
+    }
+  ]
+}
